@@ -11,3 +11,7 @@ decks/*/voice/**/*.wav
 
 # Standing-figure art is used locally only; it is not in the repository (AGENTS.md).
 decks/*/figures/
+
+# Reference material made by others (e.g. a copied slide deck with embedded photos whose
+# terms are unconfirmed). Kept in the working tree for reading; never pushed (2026-11-26).
+docs/reference/
