@@ -13,11 +13,15 @@ docs/next-deck.md       次のデッキ（高校数学）の構想
 docs/improvements.md    基盤の改善の提案（道具、作業の流れ、共通化、保持型のステージ。2026-10-16）と、その後
 docs/stage.md           保持型のステージ（クリップを、時刻から名前の付いた要素の世界を返す関数として書く）の設計と契約
 docs/clip-brief.md      クリップを 1 本作るサブエージェントに、最初に読ませる引き継ぎ書
+docs/slides.md          トークの再生系（人が前で話すときのスライド。場面、拍、渡り、話し手の道具）の契約の正本
+docs/reference/         参考資料（Git の管理外。トークの再生系の手本にした HTML など）
 src/explorer/           engine。spec の実装（index.js が createExplorer、pace.js が歩調の既定値）
 src/kit/                canvas で描くクリップのための道具（緩急、種付き乱数、文字、図形、強調、図の文字の置き場所、TeX の式）
 src/stage/              保持型のクリップを書く道具（docs/stage.md）
 decks/<id>/             一つのデッキ。deck.js, clips/, lib/, voice/, README.md
 decks/<id>/script.md    語りの原稿を、デッキの順に一つにまとめた台本。クリップの script から作る（手で直さない）
+src/slides/             トークの再生系（docs/slides.md）。three.js で描く
+talks/<id>/             一つのトーク。talk.js, scenes/, README.md。sample は契約の見本、guide は見せる見本
 index.html, src/home/   デッキの一覧
 server/, Dockerfile     公開版のサーバとイメージ
 tools/capture.mjs       静止フレーム、各クリップの poster、止まりごとの絵、連続フレームの一覧を撮る
@@ -45,7 +49,11 @@ npm run capture -- …   # 使い方は tools/capture.mjs の先頭（dev サー
 npm run narrate -- <deck> [clipId …]   # 語りの原稿と記録を比べる。--generate で合成、--prune で使っていない録りの片づけ（spec §7.1）
 npm run script -- [deck …]             # 台本（decks/<id>/script.md）を作り直す。dev サーバの起動中は、クリップや録りの記録を直すたびに書き直される
 npm run play -- <deck> [clipId …]      # 声つきで頭から最後まで実時間で再生する（同時に --jobs 本、既定 6）。使い方は tools/play.mjs の先頭（dev サーバが起動している前提）
+npm run talk:capture -- <talk> [sceneId …] [--trans]  # トークの拍ごとの絵と渡りの途中の絵を撮る（dev サーバが起動している前提）
+npm run talk:bundle -- <talk>          # トークを一つの HTML（dist-talks/<talk>.html）に書き出す
 ```
+
+トークは `http://127.0.0.1:5175/talks/<id>/` で開く。キーの一覧は `?`。
 
 台本はコミットに入れる。クリップの script や録りの記録と食い違っていると、unit テストが落ちる。
 

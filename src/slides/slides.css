@@ -1,19 +1,48 @@
 html,body { margin:0; width:100%; height:100%; }
-.talk { position:relative; width:100%; height:100%; overflow:hidden; background:#000; color:white; font:16px/1.5 system-ui,sans-serif; }
+.talk { --panel:#121b1ef2; --dim:#9db5b1; --accent:#7fd3c1;
+  position:relative; width:100%; height:100%; overflow:hidden; background:#000; color:#f1f5f3;
+  font:16px/1.5 "IBM Plex Sans JP",system-ui,sans-serif; }
 .talk canvas { display:block; width:100%; height:100%; touch-action:none; }
-.talk [hidden] { display:none; }
+.talk [hidden] { display:none !important; }
 .talk-idle canvas { cursor:none; }
-.talk-loading,.talk-error { position:absolute; inset:0; background:#fff; color:#263334; display:grid; align-content:center; justify-items:center; gap:1em; padding:2em; }
-.talk-loading progress { width:min(18em,65%); accent-color:#28685b; }
-.talk-page { position:absolute; right:2.3%; bottom:2.4%; font-size:clamp(14px,1.7vw,32px); transform-origin:center bottom; pointer-events:none; }
-.talk-notes,.talk-help,.talk-index,.talk-toast { position:absolute; background:#142024f5; }
-.talk-notes { inset:auto 0 0; padding:.75em 3%; white-space:pre-wrap; }
-.talk-notes small { color:#a9cbc7; font-variant-numeric:tabular-nums; }
-.talk-help { bottom:2em; right:2%; padding:1em; max-height:80%; overflow:auto; }
-.talk-help td { padding:.1em .5em; }
-.talk-index { inset:0; padding:4vw; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); align-content:start; gap:1em; overflow:auto; }
-.talk-index button { color:white; border:2px solid transparent; background:#243638; padding:.5em; font:inherit; text-align:left; cursor:pointer; }
-.talk-index button[aria-current=true] { border-color:#70ccb9; }
-.talk-index button:focus-visible { outline:2px solid white; }
-.talk-index img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; margin-bottom:.4em; }
-.talk-toast { bottom:12%; left:50%; transform:translateX(-50%); padding:.45em 1em; pointer-events:none; }
+
+.talk-loading,.talk-error { position:absolute; inset:0; background:#fff; color:#3d4747; display:grid;
+  align-content:center; justify-items:center; gap:1.1em; padding:2em; font-size:18px; letter-spacing:.04em; }
+.talk-loading progress { appearance:none; width:min(320px,70vw); height:10px; border:1px solid #b4bfbd;
+  background:#eef1f0; color:#3f6f68; }
+.talk-loading progress::-webkit-progress-bar { background:#eef1f0; }
+.talk-loading progress::-webkit-progress-value { background:#3f6f68; transition:width .2s; }
+.talk-loading progress::-moz-progress-bar { background:#3f6f68; }
+
+.talk-page { position:absolute; right:2.3%; bottom:2.4%; font-size:clamp(14px,1.5vw,30px);
+  font-variant-numeric:tabular-nums; transform-origin:center bottom; pointer-events:none; }
+
+.talk-notes,.talk-help,.talk-index,.talk-toast { position:absolute; background:var(--panel); }
+
+/* Notes the presenter reads at a glance: large, short lines, the counter set apart. */
+.talk-notes { inset:auto 0 0; display:grid; gap:.35em;
+  padding:1em max(3%,env(safe-area-inset-right,0px)) calc(1.1em + env(safe-area-inset-bottom,0px)) max(3%,env(safe-area-inset-left,0px)); }
+.talk-notes small { color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums; letter-spacing:.03em; }
+.talk-notes div { max-width:42em; font-size:clamp(18px,1.55vw,26px); line-height:1.6; white-space:pre-wrap; }
+
+.talk-help { bottom:2em; right:2%; padding:1.1em 1.4em; max-height:80%; overflow:auto; font-size:15px; }
+.talk-help table { border-collapse:collapse; }
+.talk-help td { padding:.2em .6em; vertical-align:baseline; }
+.talk-help td:first-child { color:var(--dim); font-variant-numeric:tabular-nums; }
+.talk-help td:last-child { font-weight:500; }
+
+.talk-index { inset:0; background:#0f1719; counter-reset:scene;
+  padding:clamp(24px,4vw,64px); display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
+  align-content:start; gap:clamp(18px,2vw,32px) clamp(14px,1.6vw,26px); overflow:auto; }
+.talk-index button { all:unset; display:grid; gap:.55em; cursor:pointer; }
+.talk-index img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#1d2a2d;
+  outline:2px solid transparent; outline-offset:4px; transition:outline-color .15s; }
+.talk-index button:hover img { outline-color:#ffffff55; }
+.talk-index button[aria-current=true] img { outline-color:var(--accent); }
+.talk-index button:focus-visible img { outline-color:#fff; }
+.talk-index span { color:#dfe7e5; font-size:14px; }
+.talk-index span::before { counter-increment:scene; content:counter(scene); display:inline-block; min-width:2em;
+  color:var(--dim); font-variant-numeric:tabular-nums; }
+.talk-index button[aria-current=true] span { color:var(--accent); }
+
+.talk-toast { bottom:12%; left:50%; transform:translateX(-50%); padding:.5em 1.1em; font-size:15px; pointer-events:none; }

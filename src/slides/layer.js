@@ -24,6 +24,9 @@ export function layer2d(owner, { w = 1920, h = 1080, x = 0, y = 0 } = {}) {
     const width = Math.max(1, Math.round(w * owner.view.scale)), height = Math.max(1, Math.round(h * owner.view.scale));
     if (width === canvas.width && height === canvas.height) return;
     canvas.width = width; canvas.height = height;
+    // The GPU copy has a fixed size; a resized canvas needs a new one, or the old
+    // picture stays around the new, smaller one.
+    texture.dispose();
     repaint();
   }
   owner.layers.push(resize);

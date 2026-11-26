@@ -66,7 +66,9 @@ export function presenter(host, scenes, api, controls, thumbs) {
     doc.title = '話し手のメモ';
     doc.documentElement.lang = 'ja';
     const style = element('style', doc.head);
-    style.textContent = 'body{padding:5%;font:24px/1.6 system-ui;color:#edf2ed;background:#162323}p{white-space:pre-wrap}small{font-variant-numeric:tabular-nums}';
+    style.textContent = 'body{margin:0;padding:40px;display:grid;gap:20px;align-content:start;font:30px/1.55 "IBM Plex Sans JP",system-ui,sans-serif;color:#f1f5f3;background:#121b1e}'
+      + 'h1{margin:0;font-size:20px;font-weight:500;color:#9db5b1}p{margin:0;max-width:34em;white-space:pre-wrap}'
+      + 'small{font-size:20px;color:#9db5b1;font-variant-numeric:tabular-nums}';
     popupTime = element('small', doc.body); popupTitle = element('h1', doc.body); popupNotes = element('p', doc.body);
     popup.addEventListener('keydown', keydown);
     moved();

@@ -4,7 +4,7 @@ import { playback, readHash, hashFor, sceneState, settledTime, simulate } from '
 import { graphics } from './graphics.js';
 import { assetURL } from './assets.js';
 import { layer2d } from './layer.js';
-import { text } from './text.js';
+import { text, textDensity } from './text.js';
 import { builtins } from './transitions.js';
 import { resolutionControl } from './quality.js';
 import { presenter } from './presenter.js';
@@ -137,6 +137,7 @@ export async function createTalk(host, talk) {
     const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
     const ratio = Math.min(fixed > 0 ? fixed : Math.min(devicePixelRatio, 2), Math.sqrt(4096000 / (w * h)));
     display.viewport(w, h, ratio * quality.scale);
+    textDensity(display.view.scale);
     display.shared.resize();
     for (const owner of instances) resize(owner);
     for (const entry of crossings.values()) resize(entry);
@@ -232,7 +233,7 @@ export async function createTalk(host, talk) {
     if (makeThumb && !thumbs[i]) {
       display.present(owner.target);
       const thumb = document.createElement('canvas');
-      thumb.width = 240; thumb.height = Math.round(240 * canvas.height / canvas.width);
+      thumb.width = 480; thumb.height = Math.round(480 * canvas.height / canvas.width);
       thumb.getContext('2d').drawImage(canvas, 0, 0, thumb.width, thumb.height);
       thumbs[i] = thumb.toDataURL('image/jpeg', .8);
     }
