@@ -13,7 +13,7 @@ const decks = readdirSync(resolve(root, 'decks'), { withFileTypes: true })
 // .js files under that directory. A deck passes them to deck.fonts (spec §6.4), so the
 // Japanese glyphs its canvas text needs are loaded before the first frame, without listing
 // strings by hand.
-function deckChars() {
+export function deckChars() {
   const PREFIX = 'virtual:chars/';
   const jsFiles = (dir) =>
     readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
@@ -36,16 +36,34 @@ function deckChars() {
   };
 }
 
+// Let Vite resolve the same asset names in dev, multi-page and inline builds.
+export function talkAssets() {
+  return {
+    name: 'talk-assets', enforce: 'pre',
+    transform(code, id) {
+      if (!/\/talks\/[^/]+\/main\.js$/.test(id)) return;
+      return `window.__talkAssets = Object.fromEntries(Object.entries(import.meta.glob(
+        ['./assets/**/*', './fonts/**/*', './thumb-*.jpg'], {
+        eager: true, query: '?url', import: 'default'
+      })).map(([key, url]) => [key.slice(2), url]));
+      ` + code;
+    },
+  };
+}
+
 export default defineConfig({
   // Relative asset paths, so dist/ works under any path (the host serves it below a prefix the app never sees).
   base: './',
-  plugins: [deckChars(), scriptDocs()],
+  plugins: [deckChars(), talkAssets(), scriptDocs()],
   server: { host: '127.0.0.1', port: 5175, strictPort: true },
   preview: { host: '127.0.0.1', port: 5176, strictPort: true },
   build: {
     target: 'es2022',
     rollupOptions: {
       input: {
+        ...Object.fromEntries(readdirSync(resolve(root, 'talks'), { withFileTypes: true })
+          .filter(d => d.isDirectory() && existsSync(resolve(root, 'talks', d.name, 'index.html')))
+          .map(d => ['talk-' + d.name, resolve(root, 'talks', d.name, 'index.html')])),
         home: resolve(root, 'index.html'),
         ...Object.fromEntries(decks.map((d) => [d, resolve(root, 'decks', d, 'index.html')])),
       },

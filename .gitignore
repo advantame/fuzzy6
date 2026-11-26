@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-talks/
 test-output/
 test-results/
 playwright-report/
